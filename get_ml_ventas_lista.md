@@ -4,11 +4,11 @@ Obtiene una venta o lista de ventas
 
 ### URL:
 
-`http://cianbox.test/{cuenta}/api/v2/mercadolibre/ventas `
+`https://cianbox.org/{cuenta}/api/v2/mercadolibre/ventas `
 
 o
 
-`http://cianbox.test/{cuenta}/api/v2/mercadolibre/ventas/lista`
+`https://cianbox.org/{cuenta}/api/v2/mercadolibre/ventas/lista`
 
 ### Método: GET
 
@@ -21,6 +21,8 @@ o
 |id_venta_ml        |NO        |Filtra por id de venta traído de ML ej. 2000006295990422 o 2000006295990422, 2000006295990423 |
 |id_user_ml         |NO        |Filtra por id de la cuenta (integración) brindado por MercadoLibre. Ej: 9999 o 9998, 9999 |
 |id_publicacion_ml  |NO        |Filtra por id de la publicacion ML ej. MLA1408999998 o MLA1408999998, MLA1408999999 |
+|id_envio_ml  | NO       | ID de envío que provee MercadoLibre ej. 20676482441 o 20676482441, 20676482450 |
+| numero_seguimiento |NO        | Filtra por número de seguimiento que provee MercadoLibre ej. OP123456789AR o OP123456789AR, OP123456999AR |
 |vigente      |NO        |Filtrar por las ventas vigentes / no vigentes |
 |cancelada    |NO        |Filtrar por las ventas canceladas             |
 |limit        |NO        |Límite de ítems por petición                  |
@@ -84,6 +86,7 @@ curl -X GET 'https://cianbox.org/micuenta/api/v2/mercadolibre/ventas?access_toke
         "canal_venta",
         "detalles_cuenta_ml",
         "reservas_canceladas",
+        "numero_seguimiento",
         "vigente"
     ],
     "body": [
@@ -143,6 +146,7 @@ curl -X GET 'https://cianbox.org/micuenta/api/v2/mercadolibre/ventas?access_toke
                 "user": "micuenta"
             },
             "reservas_canceladas": "0",
+            "numero_seguimiento": "OP123456789AR",
             "vigente": "1"
         }
     ]
